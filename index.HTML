@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchNitzel-community | Home</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome voor icoontjes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- CSS - Geïntegreerd in de HTML -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, #ff0000, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-hover:hover {
+            border-color: #fee2e2;
+            background-color: #fffafa;
+            transform: translateY(-2px);
+        }
+
+        #admin-panel {
+            transition: transform 0.3s ease-in-out;
+            transform: translateY(100%);
+        }
+        #admin-panel.open {
+            transform: translateY(0);
+        }
+
+        #password-modal {
+            display: none;
+        }
+
+        .tab-btn.active {
+            border-bottom: 2px solid #ef4444;
+            color: #ef4444;
+        }
+
+        /* Verberg scrollbar voor een cleaner design in het admin paneel */
+        #admin-panel::-webkit-scrollbar {
+            width: 4px;
+        }
+        #admin-panel::-webkit-scrollbar-thumb {
+            background: #e2e8f0;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+
+    <!-- Navigatie -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="bg-red-600 p-2 rounded-lg">
+                        <i class="fab fa-youtube text-white text-xl"></i>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight">SchNitzel-community<span class="text-red-600">.</span></span>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#media" class="text-sm font-semibold text-slate-600 hover:text-red-600 transition-colors hidden sm:block">Media</a>
+                    <a href="#kanalen" class="text-sm font-semibold text-slate-600 hover:text-red-600 transition-colors hidden sm:block">Kanalen</a>
+                    <a href="#meldingen" class="text-sm font-semibold text-slate-600 hover:text-red-600 transition-colors hidden sm:block">Meldingen</a>
+                    <a href="https://www.youtube.com/@SCHNITZ-YT" target="_blank" class="bg-slate-900 text-white px-6 py-2.5 rounded-full hover:bg-red-600 transition-all shadow-md font-semibold text-sm">
+                        Abonneer op YouTube
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Sectie -->
+    <main class="flex-grow pt-32 pb-16 px-6">
+        <div class="max-w-4xl mx-auto text-center mb-24">
+            <span class="inline-block py-1 px-3 bg-red-50 text-red-600 rounded-full text-xs font-bold uppercase tracking-widest mb-6">Achter de schermen</span>
+            <h1 class="text-6xl md:text-8xl font-extrabold mb-8 leading-tight">Meer dan alleen video's. <br><span class="gradient-text">Een community.</span></h1>
+            <p class="text-xl md:text-2xl text-slate-600 leading-relaxed max-w-2xl mx-auto mb-10">
+                Welkom bij de SchNitzel-community. Hier draait het om het delen van kennis en plezier. Hier leggen we uit wat we doen, waarom we het doen en voor wie we er zijn.
+            </p>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="#" class="flex items-center gap-2 text-slate-500 hover:text-red-600 transition-colors font-medium">
+                    <i class="fab fa-discord"></i> Discord
+                </a>
+                <a href="https://www.youtube.com/@SCHNITZ-YT" target="_blank" class="flex items-center gap-2 text-slate-500 hover:text-red-600 transition-colors font-medium">
+                    <i class="fab fa-youtube"></i> YouTube
+                </a>
+            </div>
+        </div>
+
+        <!-- Sectie: SchNitzel-media -->
+        <section id="media" class="max-w-5xl mx-auto mb-24">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="h-px flex-grow bg-slate-200"></div>
+                <h2 class="text-sm font-bold uppercase tracking-widest text-slate-400">SchNitzel-media</h2>
+                <div class="h-px flex-grow bg-slate-200"></div>
+            </div>
+            <div id="media-container" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="text-center py-10 text-slate-400 col-span-full">Artikelen laden...</div>
+            </div>
+        </section>
+
+        <!-- Sectie: Andere Kanalen -->
+        <section id="kanalen" class="max-w-5xl mx-auto mb-24">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="h-px flex-grow bg-slate-200"></div>
+                <h2 class="text-sm font-bold uppercase tracking-widest text-slate-400">Andere Kanalen</h2>
+                <div class="h-px flex-grow bg-slate-200"></div>
+            </div>
+            <div id="channels-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="text-center py-10 text-slate-400 col-span-full">Kanalen laden...</div>
+            </div>
+        </section>
+
+        <!-- Sectie: Meldingen -->
+        <section id="meldingen" class="max-w-3xl mx-auto">
+            <div class="flex items-center gap-3 mb-8">
+                <div class="h-px flex-grow bg-slate-200"></div>
+                <h2 class="text-sm font-bold uppercase tracking-widest text-slate-400">Laatste Meldingen</h2>
+                <div class="h-px flex-grow bg-slate-200"></div>
+            </div>
+            <div id="notifications-container" class="space-y-4">
+                <div class="text-center py-10 text-slate-400">Meldingen laden...</div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Admin Knop -->
+    <button onclick="requestAdminAccess()" class="fixed bottom-6 left-6 w-12 h-12 bg-slate-800 text-white rounded-full shadow-lg hover:bg-red-600 transition-all z-[100] flex items-center justify-center pointer-events-auto">
+        <i class="fas fa-lock" id="admin-icon"></i>
+    </button>
+
+    <!-- Wachtwoord Modal -->
+    <div id="password-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-md z-[9999] flex items-center justify-center p-6" onclick="closePasswordModal()">
+        <div class="bg-white p-8 rounded-3xl shadow-2xl max-w-sm w-full relative" onclick="event.stopPropagation()">
+            <h3 class="text-xl font-bold mb-2">Beheerders Toegang</h3>
+            <p class="text-slate-500 text-sm mb-6">Voer de geheime toegangscode in om wijzigingen aan te brengen.</p>
+            <input type="password" 
+                   id="admin-password-input" 
+                   class="w-full p-4 border border-slate-200 rounded-2xl mb-4 outline-none focus:ring-2 focus:ring-red-500 bg-slate-50 text-slate-900 text-lg" 
+                   placeholder="Toegangscode" 
+                   autocomplete="off">
+            <div class="flex gap-3">
+                <button onclick="closePasswordModal()" class="flex-1 py-3 bg-slate-100 text-slate-600 rounded-xl font-bold hover:bg-slate-200 transition-colors">Annuleer</button>
+                <button onclick="checkPassword()" class="flex-1 py-3 bg-red-600 text-white rounded-xl font-bold hover:bg-red-700 transition-all shadow-lg shadow-red-200">Bevestig</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Paneel -->
+    <div id="admin-panel" class="fixed bottom-0 left-0 w-full bg-white border-t border-slate-200 shadow-2xl z-[150] p-6 max-h-[85vh] overflow-y-auto">
+        <div class="max-w-3xl mx-auto">
+            <div class="flex justify-between items-center mb-6">
+                <div class="flex items-center gap-3">
+                    <h2 class="text-xl font-bold">Beheer Content</h2>
+                    <span class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-bold rounded uppercase">Live Modus</span>
+                </div>
+                <button onclick="toggleAdmin(false)" class="text-slate-400 hover:text-slate-600"><i class="fas fa-times"></i></button>
+            </div>
+
+            <div class="flex gap-6 mb-6 border-b border-slate-100">
+                <button onclick="switchTab('notif')" id="tab-notif" class="tab-btn pb-2 font-bold text-sm active">Meldingen</button>
+                <button onclick="switchTab('media')" id="tab-media" class="tab-btn pb-2 font-bold text-sm text-slate-400">Media Artikelen</button>
+                <button onclick="switchTab('channel')" id="tab-channel" class="tab-btn pb-2 font-bold text-sm text-slate-400">Andere Kanalen</button>
+            </div>
+            
+            <div id="form-notif" class="admin-form">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <input type="text" id="notif-title" placeholder="Titel" class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-red-500">
+                    <input type="text" id="notif-date" placeholder="Datum (vandaag)" class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-red-500">
+                    <select id="notif-color" class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-red-500">
+                        <option value="blue">Blauw (Info)</option>
+                        <option value="purple">Paars (Event)</option>
+                        <option value="red">Rood (Belangrijk)</option>
+                        <option value="green">Groen (Succes)</option>
+                    </select>
+                    <input type="text" id="notif-icon" placeholder="Icon (fas fa-bullhorn)" class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-red-500">
+                    <textarea id="notif-msg" placeholder="Bericht..." class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-red-500 md:col-span-2 h-24"></textarea>
+                </div>
+                <button id="add-notif-btn" onclick="addNotification()" class="w-full bg-red-600 text-white font-bold py-3 rounded-xl hover:bg-red-700 transition-colors mb-4">
+                    Melding Publiceren
+                </button>
+            </div>
+
+            <div id="form-media" class="admin-form hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <input type="text" id="media-title" placeholder="Artikel Titel" class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-red-500">
+                    <input type="text" id="media-url" placeholder="Link (optioneel)" class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-red-500">
+                    <textarea id="media-content" placeholder="Inhoud van het artikel..." class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-red-500 md:col-span-2 h-24"></textarea>
+                </div>
+                <button onclick="addMedia()" class="w-full bg-indigo-600 text-white font-bold py-3 rounded-xl hover:bg-indigo-700 transition-colors mb-4">
+                    Artikel Toevoegen
+                </button>
+            </div>
+
+            <div id="form-channel" class="admin-form hidden">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <input type="text" id="chan-name" placeholder="Kanaalnaam" class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-red-500">
+                    <input type="text" id="chan-url" placeholder="YouTube URL" class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-red-500">
+                    <input type="text" id="chan-desc" placeholder="Korte beschrijving" class="p-3 border rounded-xl outline-none focus:ring-2 focus:ring-red-500 md:col-span-2">
+                </div>
+                <button id="add-chan-btn" onclick="addChannel()" class="w-full bg-slate-800 text-white font-bold py-3 rounded-xl hover:bg-slate-900 transition-colors mb-4">
+                    Kanaal Toevoegen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-slate-100 bg-white mt-auto">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-slate-400 text-sm italic">SchNitzel-community: Bouwen aan een community, frame voor frame.</p>
+        </div>
+    </footer>
+
+    <!-- JS - Geïntegreerd in de HTML via Firebase SDK -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Firebase-configuratie wordt door de omgeving geïnjecteerd
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+        const ADMIN_CODE = "123456789";
+        let isAdminAuthenticated = false;
+        let isAdminPanelOpen = false;
+        let currentUser = null;
+
+        // Authenticatie initialisatie
+        const initAuth = async () => {
+            try {
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+            } catch (error) { console.error("Auth error:", error); }
+        };
+
+        // Luister naar auth veranderingen
+        onAuthStateChanged(auth, (user) => {
+            currentUser = user;
+            if (user) setupListeners();
+        });
+
+        initAuth();
+
+        // Database listeners voor live updates
+        function setupListeners() {
+            if (!currentUser) return;
+            
+            // Meldingen listener
+            const notifsRef = collection(db, 'artifacts', appId, 'public', 'data', 'notifications');
+            onSnapshot(notifsRef, (snap) => {
+                let items = [];
+                snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+                items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+                renderNotifications(items);
+            }, (err) => console.error("Notif listener error:", err));
+
+            // Media listener
+            const mediaRef = collection(db, 'artifacts', appId, 'public', 'data', 'media');
+            onSnapshot(mediaRef, (snap) => {
+                let items = [];
+                snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+                items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+                renderMedia(items);
+            }, (err) => console.error("Media listener error:", err));
+
+            // Kanalen listener
+            const channelsRef = collection(db, 'artifacts', appId, 'public', 'data', 'channels');
+            onSnapshot(channelsRef, (snap) => {
+                let items = [];
+                snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+                items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+                renderChannels(items);
+            }, (err) => console.error("Channel listener error:", err));
+        }
+
+        // Render functies voor de UI
+        window.renderNotifications = function(items) {
+            const container = document.getElementById('notifications-container');
+            if (items.length === 0) {
+                container.innerHTML = '<p class="text-center text-slate-400 py-10">Geen actuele meldingen.</p>';
+                return;
+            }
+            container.innerHTML = items.map(m => `
+                <div class="card-hover p-6 bg-white border border-slate-100 rounded-2xl transition-all relative">
+                    <div class="flex gap-4">
+                        <div class="bg-${m.kleur}-50 text-${m.kleur}-600 w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+                            <i class="${m.icoon} text-sm"></i>
+                        </div>
+                        <div class="flex-grow">
+                            <span class="text-xs font-bold text-slate-400 uppercase">${m.datum}</span>
+                            <h3 class="font-bold text-lg text-slate-800">${m.titel}</h3>
+                            <p class="text-slate-600 mt-1">${m.bericht}</p>
+                        </div>
+                        ${isAdminAuthenticated && isAdminPanelOpen ? `
+                            <button onclick="deleteItem('notifications', '${m.id}')" class="text-red-400 hover:text-red-600 p-2">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        window.renderMedia = function(items) {
+            const container = document.getElementById('media-container');
+            if (items.length === 0) {
+                container.innerHTML = '<p class="text-center text-slate-400 py-10 col-span-full">Nog geen media artikelen beschikbaar.</p>';
+                return;
+            }
+            container.innerHTML = items.map(m => `
+                <div class="card-hover p-8 bg-white border border-slate-100 rounded-3xl transition-all relative group">
+                    <div class="flex flex-col h-full">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-indigo-500 bg-indigo-50 px-2 py-1 rounded">Artikel</span>
+                            ${isAdminAuthenticated && isAdminPanelOpen ? `
+                                <button onclick="deleteItem('media', '${m.id}')" class="text-slate-300 hover:text-red-600 transition-colors">
+                                    <i class="fas fa-trash-alt"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-slate-800 mb-4 group-hover:text-red-600 transition-colors">${m.titel}</h3>
+                        <p class="text-slate-600 leading-relaxed flex-grow mb-6">${m.inhoud}</p>
+                        ${m.url ? `
+                            <a href="${m.url}" target="_blank" class="inline-flex items-center gap-2 text-slate-900 font-bold hover:gap-3 transition-all">
+                                Lees meer <i class="fas fa-arrow-right text-xs"></i>
+                            </a>
+                        ` : ''}
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        window.renderChannels = function(items) {
+            const container = document.getElementById('channels-container');
+            if (items.length === 0) {
+                container.innerHTML = '<p class="text-center text-slate-400 py-10 col-span-full">Nog geen andere kanalen toegevoegd.</p>';
+                return;
+            }
+            container.innerHTML = items.map(c => `
+                <div class="card-hover p-6 bg-white border border-slate-100 rounded-2xl transition-all relative flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mb-4 text-slate-400">
+                        <i class="fab fa-youtube text-2xl"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800">${c.name}</h3>
+                    <p class="text-slate-500 text-sm mt-2 mb-4">${c.desc}</p>
+                    <a href="${c.url}" target="_blank" class="text-red-600 font-bold text-sm hover:underline">Bekijk Kanaal →</a>
+                    ${isAdminAuthenticated && isAdminPanelOpen ? `
+                        <button onclick="deleteItem('channels', '${c.id}')" class="absolute top-2 right-2 text-red-300 hover:text-red-600 p-2">
+                            <i class="fas fa-trash text-xs"></i>
+                        </button>
+                    ` : ''}
+                </div>
+            `).join('');
+        };
+
+        // Beheerder logica
+        window.requestAdminAccess = function() {
+            if (isAdminAuthenticated) {
+                toggleAdmin(!isAdminPanelOpen);
+            } else {
+                const modal = document.getElementById('password-modal');
+                const input = document.getElementById('admin-password-input');
+                modal.style.display = 'flex';
+                input.focus();
+                setTimeout(() => input.focus(), 50);
+            }
+        };
+
+        window.closePasswordModal = () => {
+            document.getElementById('password-modal').style.display = 'none';
+        };
+
+        window.checkPassword = function() {
+            const inputField = document.getElementById('admin-password-input');
+            if (inputField.value === ADMIN_CODE) {
+                isAdminAuthenticated = true;
+                closePasswordModal();
+                toggleAdmin(true);
+                inputField.value = '';
+            } else {
+                alert("Verkeerde toegangscode!");
+                inputField.value = '';
+                inputField.focus();
+            }
+        };
+
+        window.toggleAdmin = function(state) {
+            isAdminPanelOpen = state;
+            document.getElementById('admin-panel').classList.toggle('open', state);
+            document.getElementById('admin-icon').className = state ? 'fas fa-unlock' : 'fas fa-lock';
+            setupListeners();
+        };
+
+        window.switchTab = function(type) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active', 'text-slate-400'));
+            document.querySelectorAll('.admin-form').forEach(f => f.classList.add('hidden'));
+            document.getElementById(`tab-${type}`).classList.add('active');
+            document.getElementById(`form-${type}`).classList.remove('hidden');
+        };
+
+        // CRUD operaties (Create & Delete)
+        window.addNotification = async function() {
+            const title = document.getElementById('notif-title').value;
+            const msg = document.getElementById('notif-msg').value;
+            if (!title || !msg) return;
+            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'notifications'), {
+                titel: title, bericht: msg,
+                datum: document.getElementById('notif-date').value || new Date().toLocaleDateString('nl-NL'),
+                kleur: document.getElementById('notif-color').value,
+                icoon: document.getElementById('notif-icon').value || 'fas fa-bullhorn',
+                createdAt: serverTimestamp()
+            });
+            document.getElementById('notif-title').value = '';
+            document.getElementById('notif-msg').value = '';
+        };
+
+        window.addMedia = async function() {
+            const title = document.getElementById('media-title').value;
+            const content = document.getElementById('media-content').value;
+            const url = document.getElementById('media-url').value;
+            if (!title || !content) return;
+            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'media'), {
+                titel: title, inhoud: content, url: url || "", createdAt: serverTimestamp()
+            });
+            document.getElementById('media-title').value = '';
+            document.getElementById('media-content').value = '';
+            document.getElementById('media-url').value = '';
+        };
+
+        window.addChannel = async function() {
+            const name = document.getElementById('chan-name').value;
+            const url = document.getElementById('chan-url').value;
+            const desc = document.getElementById('chan-desc').value;
+            if (!name || !url) return;
+            await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'channels'), {
+                name, url, desc, createdAt: serverTimestamp()
+            });
+            document.getElementById('chan-name').value = '';
+            document.getElementById('chan-url').value = '';
+            document.getElementById('chan-desc').value = '';
+        };
+
+        window.deleteItem = async function(col, id) {
+            if (confirm("Weet je zeker dat je dit item wilt verwijderen?")) {
+                await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', col, id));
+            }
+        };
+
+        // Toevoegen van enter-toets ondersteuning voor wachtwoord
+        document.getElementById('admin-password-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+    </script>
+</body>
+</html>
